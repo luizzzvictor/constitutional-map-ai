@@ -23,6 +23,9 @@ export function deserializeSharedView(payload: SharedViewPayload): void {
   const store = useAppStore.getState();
   if (payload.countries?.length) {
     store.addCountries(payload.countries);
+    // Shared links with selected countries should restore unified search
+    // scoped to those countries before the auto-search effects run.
+    store.setRestrictSearchToSelectedCountries(true);
   }
   if (payload.query_text) {
     store.setLastSearchQuery(payload.query_text);
